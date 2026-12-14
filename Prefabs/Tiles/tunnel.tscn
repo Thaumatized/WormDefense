@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bxblec0ibpv20"]
+
+[ext_resource type="Material" uid="uid://cox6ysgxuc07e" path="res://Materials/GrassLight.tres" id="1_jlh8q"]
+[ext_resource type="Script" uid="uid://buoieeoo6gl0h" path="res://Scripts/Tile.cs" id="2_b5c8k"]
+[ext_resource type="Material" uid="uid://ca1tcy71jymka" path="res://Materials/GrassDark.tres" id="3_8vfax"]
+[ext_resource type="Script" uid="uid://mqnmtdhi16dy" path="res://Scripts/Tunnel.cs" id="4_8vfax"]
+[ext_resource type="Material" uid="uid://jwk431cdu1ql" path="res://Materials/Dirt.tres" id="4_b5c8k"]
+[ext_resource type="Material" uid="uid://ba2vwoukavci1" path="res://Materials/Darkness.tres" id="5_8vfax"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_45flt"]
+size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f5lv3"]
+size = Vector2(0.9, 0.9)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kneap"]
+radius = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o4uwl"]
+top_radius = 0.45
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oq74h"]
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.002
+
+[node name="Tunnel" type="MeshInstance3D" unique_id=1613909426 node_paths=PackedStringArray("TileObject")]
+mesh = SubResource("PlaneMesh_45flt")
+surface_material_override/0 = ExtResource("1_jlh8q")
+script = ExtResource("2_b5c8k")
+TileObject = NodePath("TunnelMound")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=262666563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("PlaneMesh_f5lv3")
+surface_material_override/0 = ExtResource("3_8vfax")
+
+[node name="TunnelMound" type="Area3D" parent="." unique_id=1792600758]
+script = ExtResource("4_8vfax")
+
+[node name="TunnelCollider" type="CollisionShape3D" parent="TunnelMound" unique_id=799380298]
+shape = SubResource("SphereShape3D_kneap")
+
+[node name="Dirt" type="MeshInstance3D" parent="TunnelMound" unique_id=1188770852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("4_b5c8k")
+mesh = SubResource("CylinderMesh_o4uwl")
+
+[node name="Darkness" type="MeshInstance3D" parent="TunnelMound/Dirt" unique_id=937843870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("5_8vfax")
+mesh = SubResource("CylinderMesh_oq74h")

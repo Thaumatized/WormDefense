@@ -1,66 +1,67 @@
 [gd_scene format=3 uid="uid://wdgq06i5ehml"]
 
-[ext_resource type="Script" uid="uid://bjaekxtxyh8d1" path="res://Scripts/RandomLevelGenerator.cs" id="1_u8j7u"]
-[ext_resource type="Script" uid="uid://cnbmke7kg1l4n" path="res://Scripts/GameManager.cs" id="1_vu60g"]
-[ext_resource type="PackedScene" uid="uid://t0ko1e7dkxiy" path="res://Prefabs/Tiles/grass.tscn" id="1_yijg0"]
-[ext_resource type="PackedScene" uid="uid://bj7popd0kp1gp" path="res://Prefabs/Apple.tscn" id="2_cfeic"]
-[ext_resource type="Script" uid="uid://bl4p055812bvm" path="res://Scripts/Player.cs" id="2_r5ka5"]
-[ext_resource type="PackedScene" uid="uid://brsofgwqglfc5" path="res://Prefabs/Tiles/boulder.tscn" id="2_tdndw"]
-[ext_resource type="Script" uid="uid://c7qodsu1ysqwi" path="res://Scripts/Resources/SpawnWave.cs" id="3_bk2no"]
-[ext_resource type="Script" uid="uid://cphtp8wg1jlkt" path="res://Scripts/Resources/WeightedScene.cs" id="3_xwjbm"]
-[ext_resource type="PackedScene" uid="uid://f28ruqj3oe45" path="res://Prefabs/SnakeSegment.tscn" id="4_mofsa"]
-[ext_resource type="Material" uid="uid://rrxgeujasi3a" path="res://Materials/Snake.tres" id="4_ovofm"]
-[ext_resource type="PackedScene" uid="uid://c258pn4y3h7yn" path="res://Prefabs/Enemy.tscn" id="4_qaqk3"]
-[ext_resource type="Script" uid="uid://ca82nnx68et8h" path="res://Scripts/Resources/SpawnWaveSpawnable.cs" id="5_rbnsi"]
-[ext_resource type="PackedScene" uid="uid://cy8jr71wseda0" path="res://Prefabs/Tiles/starterGrass.tscn" id="5_rhmiw"]
-[ext_resource type="PackedScene" uid="uid://dlueksnv54g7b" path="res://Prefabs/Tiles/grassWithApple.tscn" id="5_uotjs"]
-[ext_resource type="PackedScene" uid="uid://dn7or4bbryj4" path="res://Prefabs/Tiles/grassWithDefenceTarget.tscn" id="9_7wr7o"]
-[ext_resource type="PackedScene" uid="uid://b7ab11aydfmwo" path="res://Prefabs/Tiles/enemySpawn.tscn" id="10_5klrq"]
-[ext_resource type="Script" uid="uid://c7twy4cli1v5u" path="res://Scripts/SnakeSegment.cs" id="11_w5l26"]
+[ext_resource type="Script" uid="uid://cnbmke7kg1l4n" path="res://Scripts/GameManager.cs" id="1_mmit6"]
+[ext_resource type="PackedScene" uid="uid://bj7popd0kp1gp" path="res://Prefabs/Apple.tscn" id="2_mn2w8"]
+[ext_resource type="Script" uid="uid://c7qodsu1ysqwi" path="res://Scripts/Resources/SpawnWave.cs" id="3_8e7lw"]
+[ext_resource type="PackedScene" uid="uid://c258pn4y3h7yn" path="res://Prefabs/Enemy.tscn" id="4_gofmj"]
+[ext_resource type="Script" uid="uid://ca82nnx68et8h" path="res://Scripts/Resources/SpawnWaveSpawnable.cs" id="5_os085"]
+[ext_resource type="Script" uid="uid://bjaekxtxyh8d1" path="res://Scripts/RandomLevelGenerator.cs" id="6_ivoxc"]
+[ext_resource type="PackedScene" uid="uid://t0ko1e7dkxiy" path="res://Prefabs/Tiles/grass.tscn" id="7_2xeew"]
+[ext_resource type="Script" uid="uid://cphtp8wg1jlkt" path="res://Scripts/Resources/WeightedScene.cs" id="8_ah5cc"]
+[ext_resource type="PackedScene" uid="uid://brsofgwqglfc5" path="res://Prefabs/Tiles/boulder.tscn" id="9_cec0d"]
+[ext_resource type="PackedScene" uid="uid://dlueksnv54g7b" path="res://Prefabs/Tiles/grassWithApple.tscn" id="10_ocx3c"]
+[ext_resource type="PackedScene" uid="uid://cy8jr71wseda0" path="res://Prefabs/Tiles/starterGrass.tscn" id="11_hg1vn"]
+[ext_resource type="PackedScene" uid="uid://dn7or4bbryj4" path="res://Prefabs/Tiles/grassWithDefenceTarget.tscn" id="12_bpcpr"]
+[ext_resource type="PackedScene" uid="uid://b7ab11aydfmwo" path="res://Prefabs/Tiles/enemySpawn.tscn" id="13_fv3s0"]
+[ext_resource type="PackedScene" uid="uid://bxblec0ibpv20" path="res://Prefabs/Tiles/tunnel.tscn" id="14_f67ib"]
+[ext_resource type="Script" uid="uid://bl4p055812bvm" path="res://Scripts/Player.cs" id="15_m0v6j"]
+[ext_resource type="PackedScene" uid="uid://f28ruqj3oe45" path="res://Prefabs/SnakeSegment.tscn" id="16_fr6ab"]
+[ext_resource type="Script" uid="uid://c7twy4cli1v5u" path="res://Scripts/SnakeSegment.cs" id="17_vxvps"]
+[ext_resource type="Material" uid="uid://rrxgeujasi3a" path="res://Materials/Snake.tres" id="18_tmb64"]
 
 [sub_resource type="Resource" id="Resource_2aia5"]
-script = ExtResource("5_rbnsi")
-prefab = ExtResource("4_qaqk3")
+script = ExtResource("5_os085")
+prefab = ExtResource("4_gofmj")
 weight = 1.0
 cost = 1
 metadata/_custom_type_script = "uid://ca82nnx68et8h"
 
 [sub_resource type="Resource" id="Resource_5klrq"]
-script = ExtResource("3_bk2no")
+script = ExtResource("3_8e7lw")
 budget = 10
 spendingRate = 0.2
 spawnables = Array[Object]([SubResource("Resource_2aia5")])
 metadata/_custom_type_script = "uid://c7qodsu1ysqwi"
 
 [sub_resource type="Resource" id="Resource_k2tjh"]
-script = ExtResource("5_rbnsi")
-prefab = ExtResource("4_qaqk3")
+script = ExtResource("5_os085")
+prefab = ExtResource("4_gofmj")
 weight = 1.0
 cost = 1
 metadata/_custom_type_script = "uid://ca82nnx68et8h"
 
 [sub_resource type="Resource" id="Resource_24v7v"]
-script = ExtResource("3_bk2no")
+script = ExtResource("3_8e7lw")
 budget = 20
 spendingRate = 0.5
 spawnables = Array[Object]([SubResource("Resource_k2tjh")])
 metadata/_custom_type_script = "uid://c7qodsu1ysqwi"
 
 [sub_resource type="Resource" id="Resource_xwjbm"]
-script = ExtResource("3_xwjbm")
-prefab = ExtResource("1_yijg0")
+script = ExtResource("8_ah5cc")
+prefab = ExtResource("7_2xeew")
 weight = 0.95
 metadata/_custom_type_script = "uid://cphtp8wg1jlkt"
 
 [sub_resource type="Resource" id="Resource_rhmiw"]
-script = ExtResource("3_xwjbm")
-prefab = ExtResource("2_tdndw")
+script = ExtResource("8_ah5cc")
+prefab = ExtResource("9_cec0d")
 weight = 0.045
 metadata/_custom_type_script = "uid://cphtp8wg1jlkt"
 
 [sub_resource type="Resource" id="Resource_2xboj"]
-script = ExtResource("3_xwjbm")
-prefab = ExtResource("5_uotjs")
+script = ExtResource("8_ah5cc")
+prefab = ExtResource("10_ocx3c")
 weight = 0.005
 metadata/_custom_type_script = "uid://cphtp8wg1jlkt"
 
@@ -78,10 +79,10 @@ height = 0.8
 radius = 0.4
 
 [node name="Node3D2" type="Node3D" unique_id=1283898670 node_paths=PackedStringArray("tileRoot")]
-script = ExtResource("1_vu60g")
+script = ExtResource("1_mmit6")
 randomizeLevel = true
 tileRoot = NodePath("Tiles")
-Apple = ExtResource("2_cfeic")
+Apple = ExtResource("2_mn2w8")
 spawnWaves = Array[Object]([SubResource("Resource_5klrq"), SubResource("Resource_24v7v")])
 
 [node name="Other" type="Node3D" parent="." unique_id=941740858]
@@ -90,25 +91,26 @@ spawnWaves = Array[Object]([SubResource("Resource_5klrq"), SubResource("Resource
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 16, 0)
 
 [node name="Tiles" type="Node3D" parent="." unique_id=165385246]
-script = ExtResource("1_u8j7u")
+script = ExtResource("6_ivoxc")
 tilePrefabs = Array[Object]([SubResource("Resource_xwjbm"), SubResource("Resource_rhmiw"), SubResource("Resource_2xboj")])
-safeTile = ExtResource("5_rhmiw")
-wallTile = ExtResource("2_tdndw")
-defenceTargetTile = ExtResource("9_7wr7o")
-enemySpawnTile = ExtResource("10_5klrq")
+safeTile = ExtResource("11_hg1vn")
+wallTile = ExtResource("9_cec0d")
+defenceTargetTile = ExtResource("12_bpcpr")
+enemySpawnTile = ExtResource("13_fv3s0")
+tunnelTile = ExtResource("14_f67ib")
 Area = Vector2i(50, 50)
 StartingArea = Vector2i(5, 8)
 defenceTargetArea = Vector2i(15, 15)
 
 [node name="ShenakyShnake" type="Node3D" parent="." unique_id=2106071133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-script = ExtResource("2_r5ka5")
-segmentTemplate = ExtResource("4_mofsa")
+script = ExtResource("15_m0v6j")
+segmentTemplate = ExtResource("16_fr6ab")
 
 [node name="HeadSegment" type="RigidBody3D" parent="ShenakyShnake" unique_id=412609053 node_paths=PackedStringArray("meshInstance3D")]
 freeze = true
 freeze_mode = 1
-script = ExtResource("11_w5l26")
+script = ExtResource("17_vxvps")
 meshInstance3D = NodePath("MeshInstance3D")
 
 [node name="Camera3D" type="Camera3D" parent="ShenakyShnake/HeadSegment" unique_id=157642786]
@@ -119,7 +121,7 @@ size = 20.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ShenakyShnake/HeadSegment" unique_id=1678361495]
 mesh = SubResource("BoxMesh_aj2hm")
-surface_material_override/0 = ExtResource("4_ovofm")
+surface_material_override/0 = ExtResource("18_tmb64")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShenakyShnake/HeadSegment" unique_id=259995389]
 shape = SubResource("BoxShape3D_rhmiw")
@@ -128,11 +130,11 @@ shape = SubResource("BoxShape3D_rhmiw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 freeze = true
 freeze_mode = 1
-script = ExtResource("11_w5l26")
+script = ExtResource("17_vxvps")
 meshInstance3D = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ShenakyShnake/TailSegment" unique_id=928298539]
-material_override = ExtResource("4_ovofm")
+material_override = ExtResource("18_tmb64")
 mesh = SubResource("SphereMesh_f5lv3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShenakyShnake/TailSegment" unique_id=1961784137]

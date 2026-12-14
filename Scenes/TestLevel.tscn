@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://f28ruqj3oe45" path="res://Prefabs/SnakeSegment.tscn" id="11_hqamh"]
 [ext_resource type="Script" uid="uid://c7twy4cli1v5u" path="res://Scripts/SnakeSegment.cs" id="12_fc7h1"]
 [ext_resource type="Material" uid="uid://rrxgeujasi3a" path="res://Materials/Snake.tres" id="13_ckr3k"]
+[ext_resource type="PackedScene" uid="uid://bxblec0ibpv20" path="res://Prefabs/Tiles/tunnel.tscn" id="18_bmar4"]
 
 [sub_resource type="Resource" id="Resource_bmar4"]
 script = ExtResource("5_6ob4b")
@@ -779,6 +780,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 23)
 [node name="Grass187" parent="Tiles" unique_id=180507874 instance=ExtResource("9_et6a8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 6)
 
+[node name="Tunnel" parent="Tiles" unique_id=1257536854 instance=ExtResource("18_bmar4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -6)
+
+[node name="TunnelMound" parent="Tiles/Tunnel" index="1" unique_id=1792600758]
+exitDirection = Vector3i(-1, 0, 0)
+
+[node name="Tunnel2" parent="Tiles" unique_id=2024842167 instance=ExtResource("18_bmar4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6)
+
+[node name="TunnelMound" parent="Tiles/Tunnel2" index="1" unique_id=1792600758]
+exitDirection = Vector3i(1, 0, 0)
+
 [node name="ShenakyShnake" type="Node3D" parent="." unique_id=2106071133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("10_3uxl7")
@@ -816,3 +829,6 @@ mesh = SubResource("SphereMesh_f5lv3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShenakyShnake/TailSegment" unique_id=1961784137]
 shape = SubResource("SphereShape3D_rhmiw")
+
+[editable path="Tiles/Tunnel"]
+[editable path="Tiles/Tunnel2"]

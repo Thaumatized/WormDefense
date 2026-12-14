@@ -31,6 +31,9 @@ public partial class Player : Node3D
 
 	public List<Vector3I> inputQueue = new List<Vector3I>();
 
+	private SnakeLocomotionState? queudTeleport;
+	private bool teleportationImmune;
+
 	public override void _EnterTree()
 	{
 		segments = [GetChild<SnakeSegment>(0), GetChild<SnakeSegment>(1)];
@@ -75,26 +78,42 @@ public partial class Player : Node3D
 			
 			movementCounter -= speed;
 
-			if(inputQueue.Count > 0)
-			{
-				Vector3I direction = inputQueue[0];
-				inputQueue.RemoveAt(0);
-				if(
-					(previousDirection.X == 0 && direction.X != 0)
-					|| (previousDirection.Z == 0 && direction.Z != 0)
-					)
-				previousDirection = direction;
-			}
+			SnakeLocomotionState? activeTeleport = queudTeleport;
+			queudTeleport = null;
 
-			birthing = false;
-			pregnating = false;
-
-			KinematicCollision3D collision = segments[0].MoveAndCollide(previousDirection, true);
-			if(collision != null)
+			if(!activeTeleport.HasValue)
 			{
-				if(!headHit(collision)) {
-					stunTime += speed;
-					return;
+				if(inputQueue.Count > 0)
+				{
+					Vector3I direction = inputQueue[0];
+					inputQueue.RemoveAt(0);
+					if(
+						(previousDirection.X == 0 && direction.X != 0)
+						|| (previousDirection.Z == 0 && direction.Z != 0)
+						)
+					previousDirection = direction;
+				}
+
+				birthing = false;
+				pregnating = false;
+
+				KinematicCollision3D collision = segments[0].MoveAndCollide(previousDirection, true);
+				if(collision != null)
+				{
+					if(!headHit(collision)) {
+						stunTime += speed;
+						return;
+					}
+				}
+
+				for(int index = 1; index < segments.Count -1; index++)
+				{
+					if(segments[index].locomotionState.integerPosition == segments[0].locomotionState.integerPosition + segments[0].locomotionState.direction + previousDirection)
+					{
+						turnAround();
+						stunTime += speed;
+						return;
+					}
 				}
 			}
 
@@ -111,10 +130,20 @@ public partial class Player : Node3D
 			{
 				segments[i].locomotionState = segments[i-1].locomotionState;
 			}
-			
-			segments[0].locomotionState.integerPosition += segments[0].locomotionState.direction;
-			segments[0].locomotionState.direction = previousDirection;
-			segments[0].locomotionState.pregnant = wasPregnating;
+
+			if(activeTeleport.HasValue)
+			{
+				segments[0].locomotionState = activeTeleport.Value;
+				previousDirection = activeTeleport.Value.direction;
+				teleportationImmune = true;
+			}
+			else
+			{
+				segments[0].locomotionState.integerPosition += segments[0].locomotionState.direction;
+				segments[0].locomotionState.direction = previousDirection;
+				segments[0].locomotionState.pregnant = wasPregnating;
+				teleportationImmune = false;
+			}
 		}
 
 		float movementDecimal = (float)(movementCounter / speed);
@@ -144,33 +173,53 @@ public partial class Player : Node3D
 			collidedObject.QueueFree();
 			return true;
 		}
+		else if(collidedObject.Name == "TailSegment")
+		{
+			return true;
+		}
 		else
 		{
-			for (int i = segments.Count-1; i >= 0; i--)
-			{
-				segments[i].locomotionState.integerPosition += segments[i].locomotionState.direction;
-				segments[i].locomotionState.direction *= -1;
-				segments[i].locomotionState.pregnant = i > 0 ? segments[i-1].locomotionState.pregnant : wasPregnating;
-			}
-
-			segments.Reverse();
-			inputQueue = new List<Vector3I>();
-			previousDirection = segments[0].locomotionState.direction;
-
-			// Move head back to front of list
-			(segments[0], segments[segments.Count-1]) = (segments[segments.Count-1], segments[0]);
-			(segments[0].locomotionState, segments[segments.Count-1].locomotionState) = (segments[segments.Count-1].locomotionState, segments[0].locomotionState);
-			(segments[0].Position, segments[segments.Count-1].Position) = (segments[segments.Count-1].Position, segments[0].Position);
-
-			if(segments[segments.Count-1].locomotionState.pregnant)
-			{
-				segments[segments.Count-1].locomotionState.pregnant = false;
-				growSegment();
-				birthing = true;
-			}
-
+			turnAround();
 			return false;
 		}
+	}
+
+	private void turnAround()
+	{
+		for (int i = segments.Count-1; i >= 0; i--)
+		{
+			segments[i].locomotionState.integerPosition += segments[i].locomotionState.direction;
+			segments[i].locomotionState.direction *= -1;
+			segments[i].locomotionState.pregnant = i > 0 ? segments[i-1].locomotionState.pregnant : wasPregnating;
+		}
+
+		segments.Reverse();
+		inputQueue = new List<Vector3I>();
+		previousDirection = segments[0].locomotionState.direction;
+
+		// Move head back to front of list
+		(segments[0], segments[segments.Count-1]) = (segments[segments.Count-1], segments[0]);
+		(segments[0].locomotionState, segments[segments.Count-1].locomotionState) = (segments[segments.Count-1].locomotionState, segments[0].locomotionState);
+		(segments[0].Position, segments[segments.Count-1].Position) = (segments[segments.Count-1].Position, segments[0].Position);
+
+		if(segments[segments.Count-1].locomotionState.pregnant)
+		{
+			segments[segments.Count-1].locomotionState.pregnant = false;
+			growSegment();
+			birthing = true;
+		}
+	}
+
+	public void goToTunnel(Tunnel tunnel)
+	{
+		if(teleportationImmune) return;
+
+		Tunnel nextTunnel = tunnel.getNextTunnel();
+		queudTeleport = new SnakeLocomotionState {
+			integerPosition = (Vector3I)nextTunnel.GlobalPosition.Round(),
+			direction = nextTunnel.exitDirection,
+			pregnant = false
+		};
 	}
 
 	private void growSegment()

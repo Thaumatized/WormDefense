@@ -15,6 +15,8 @@ public partial class RandomLevelGenerator : Node3D
 	PackedScene defenceTargetTile;
 	[Export]
 	PackedScene enemySpawnTile;
+	[Export]
+	PackedScene tunnelTile;
 
 	[Export]
 	Vector2I Area;
@@ -82,25 +84,31 @@ public partial class RandomLevelGenerator : Node3D
 		{
 			for(int z = minimumPoint.Y; z <= maximumPoint.Y; z++)
 			{
-				PackedScene prefab;
+				Tile newTile;
 
 				if(defenceTargetCoords.Contains(new Vector2I(x, z)))
 				{
-					prefab = defenceTargetTile;
+					newTile = defenceTargetTile.Instantiate<Tile>();;
 				}
 				else if(enemySpawnerCoords.Contains(new Vector2I(x, z)))
 				{
-					prefab = enemySpawnTile;
+					newTile = enemySpawnTile.Instantiate<Tile>();;
 				}
 				else if(x >= startingMinimumPoint.X && x <= startingMaximumPoint.X
 					&& z >= startingMinimumPoint.Y && z <= startingMaximumPoint.Y)
 				{
-					prefab = safeTile;
+					newTile = safeTile.Instantiate<Tile>();;
 				}
 				else if (x == minimumPoint.X || x == maximumPoint.X
 					|| z == minimumPoint.Y || z == maximumPoint.Y)
 				{
-					prefab = wallTile;
+					newTile = wallTile.Instantiate<Tile>();;
+				}
+				else if(x == minimumPoint.X +1 && z == minimumPoint.Y + 1 || x == maximumPoint.X - 1 && z == maximumPoint.Y - 1)
+				{
+					newTile = tunnelTile.Instantiate<Tile>();
+					Tunnel newTunnel = newTile.TileObject as Tunnel;
+					newTunnel.exitDirection = z == minimumPoint.Y + 1 ? Vector3I.Back : Vector3I.Forward;
 				}
 				else
 				{
@@ -117,10 +125,9 @@ public partial class RandomLevelGenerator : Node3D
 						index++;
 					}
 
-					prefab = tilePrefabs[index].prefab;
+					newTile = tilePrefabs[index].prefab.Instantiate<Tile>();;
 				}
 
-				Tile newTile = prefab.Instantiate<Tile>();
 				newTile.Position = new Vector3(x, 0, z);
 				this.AddChild(newTile);
 			}
