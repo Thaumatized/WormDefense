@@ -9,7 +9,7 @@ public partial class Turret : Area3D
     public int damage = 1;
 
     [Export]
-    public double fireRate = 1;
+    public double fireInterval = 1;
 
     private double firingCounter = 0;
 
@@ -27,14 +27,14 @@ public partial class Turret : Area3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if(firingCounter < fireRate && enemiesInRange.Count > 0)
+        if(firingCounter < fireInterval && enemiesInRange.Count > 0)
         {
             firingCounter += delta;
         }
 
-        if(firingCounter >= fireRate && enemiesInRange.Count > 0)
+        if(firingCounter >= fireInterval && enemiesInRange.Count > 0)
         {
-            firingCounter -= fireRate;
+            firingCounter -= fireInterval;
 
             Enemy targetEnemy = enemiesInRange[0];
 
