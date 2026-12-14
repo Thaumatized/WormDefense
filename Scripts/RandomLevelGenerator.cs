@@ -28,8 +28,8 @@ public partial class RandomLevelGenerator : Node3D
 	[Export]
 	int enemeySpawnerCount = 20;
 
-    public void Randomize()
-    {
+	public void Randomize()
+	{
 		NormalizeWeights();
 		
 		/* 
@@ -125,7 +125,7 @@ public partial class RandomLevelGenerator : Node3D
 				this.AddChild(newTile);
 			}
 		}
-    }
+	}
 
 	/*
 		Normalizes tile weights to total 1. This makes it easy to pick random ones with the weight as GD.Randf returns 0-1

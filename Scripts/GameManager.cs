@@ -27,8 +27,8 @@ public partial class GameManager : Node
 	public List<Tile> enemySpawnTiles = new List<Tile>();
 
 
-    public override void _PhysicsProcess(double delta)
-    {		
+	public override void _PhysicsProcess(double delta)
+	{		
 		if(wave == null || (wave.budget < wave.cheapestSpawnable && Enemy.enemies.Count == 0))
 		{
 			startWave();
@@ -41,11 +41,11 @@ public partial class GameManager : Node
 			SpawnEnemy();
 		}
 
-        base._PhysicsProcess(delta);
-    }
+		base._PhysicsProcess(delta);
+	}
 
-    public override void _EnterTree()
-    {
+	public override void _EnterTree()
+	{
 		instance = this;
 
 		if(randomizeLevel)
@@ -66,7 +66,7 @@ public partial class GameManager : Node
 				enemySpawnTiles.Add(tile);
 			}
 		}
-    }
+	}
 
 	public void SpawnApple()
 	{
