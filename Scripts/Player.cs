@@ -228,11 +228,11 @@ public partial class Player : Node3D
 		if(dir == Vector3I.Right) return (float)Math.PI*1.5f;
 		return 0;
 	}
-
+	
 	public float normalizeRotationChange(float oldRotation, float newRotation)
 	{
-		if(Math.Abs(oldRotation-newRotation) <= Mathf.Pi*0.75f) return newRotation;
-		return newRotation-Mathf.Pi;
+		if(Math.Abs(oldRotation-newRotation) <= Math.PI*0.75f) return newRotation;
+		return newRotation > oldRotation ? newRotation-Mathf.Pi*2 : newRotation + Mathf.Pi*2;
 	}
 
 	public void goToTunnel(Tunnel tunnel)
