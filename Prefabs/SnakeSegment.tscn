@@ -1,26 +1,25 @@
 [gd_scene format=3 uid="uid://f28ruqj3oe45"]
 
-[ext_resource type="Material" uid="uid://rrxgeujasi3a" path="res://Materials/Snake.tres" id="1_bnkbe"]
 [ext_resource type="Script" uid="uid://c7twy4cli1v5u" path="res://Scripts/SnakeSegment.cs" id="1_f0n56"]
-[ext_resource type="PackedScene" uid="uid://h0x7x6qn363g" path="res://Prefabs/Turret.tscn" id="3_wpkh1"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_hn77i"]
+[ext_resource type="PackedScene" uid="uid://ctmd6s4efwdua" path="res://Models/WormPart.blend" id="2_wpkh1"]
+[ext_resource type="PackedScene" uid="uid://h0x7x6qn363g" path="res://Prefabs/Turrets/MachinegunTurret.tscn" id="3_wpkh1"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_45flt"]
 
-[node name="RigidBody3D" type="RigidBody3D" unique_id=1390561008 node_paths=PackedStringArray("meshInstance3D", "turret")]
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1390561008 node_paths=PackedStringArray("visualRoot", "turret")]
 freeze = true
 freeze_mode = 1
 script = ExtResource("1_f0n56")
-meshInstance3D = NodePath("MeshInstance3D")
+visualRoot = NodePath("VisualHolder")
 turret = NodePath("Turret")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2139997939]
-material_override = ExtResource("1_bnkbe")
-mesh = SubResource("SphereMesh_hn77i")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1281561929]
 shape = SubResource("SphereShape3D_45flt")
 
 [node name="Turret" parent="." unique_id=1981901597 instance=ExtResource("3_wpkh1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="VisualHolder" type="Node3D" parent="." unique_id=139066335]
+
+[node name="WormPart" parent="VisualHolder" unique_id=532302901 instance=ExtResource("2_wpkh1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

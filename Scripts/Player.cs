@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
 public struct SnakeLocomotionState {
 	public Vector3I integerPosition;
 	public Vector3I direction;
+	public float oldRotation;
 	public bool pregnant;
 }
 
@@ -140,6 +142,7 @@ public partial class Player : Node3D
 			else
 			{
 				segments[0].locomotionState.integerPosition += segments[0].locomotionState.direction;
+				segments[0].locomotionState.oldRotation = directionToRotation(segments[0].locomotionState.direction);
 				segments[0].locomotionState.direction = previousDirection;
 				segments[0].locomotionState.pregnant = wasPregnating;
 				teleportationImmune = false;
@@ -155,7 +158,14 @@ public partial class Player : Node3D
 			float scaleBefore = segments[i].locomotionState.pregnant ? pregnantScale : 1;
 			float scaleAfter = scaleAfterDeterminator ? pregnantScale : 1;
 
-			segments[i].meshInstance3D.Scale = Vector3.One * float.Lerp(scaleBefore, scaleAfter, movementDecimal);
+			segments[i].visualRoot.Scale = Vector3.One * float.Lerp(scaleBefore, scaleAfter, movementDecimal);
+			Vector3 newrot = Vector3.Up * 
+				float.Lerp(
+					segments[i].locomotionState.oldRotation,
+					normalizeRotationChange(segments[i].locomotionState.oldRotation, directionToRotation(segments[i].locomotionState.direction)),
+				movementDecimal);
+			if(i==0) GD.Print(newrot);
+			segments[i].visualRoot.Rotation = newrot;
 		}
 
 		movementCounter += delta;
@@ -210,6 +220,21 @@ public partial class Player : Node3D
 		}
 	}
 
+	public float directionToRotation(Vector3I dir)
+	{
+		if(dir == Vector3I.Forward) return 0;
+		if(dir == Vector3I.Left) return (float)Math.PI/2f;
+		if(dir == Vector3I.Back) return (float)Math.PI;
+		if(dir == Vector3I.Right) return (float)Math.PI*1.5f;
+		return 0;
+	}
+
+	public float normalizeRotationChange(float oldRotation, float newRotation)
+	{
+		if(Math.Abs(oldRotation-newRotation) <= Mathf.Pi*0.75f) return newRotation;
+		return newRotation-Mathf.Pi;
+	}
+
 	public void goToTunnel(Tunnel tunnel)
 	{
 		if(teleportationImmune) return;
@@ -218,6 +243,7 @@ public partial class Player : Node3D
 		queudTeleport = new SnakeLocomotionState {
 			integerPosition = (Vector3I)nextTunnel.GlobalPosition.Round(),
 			direction = nextTunnel.exitDirection,
+			oldRotation = directionToRotation(nextTunnel.exitDirection),
 			pregnant = false
 		};
 	}

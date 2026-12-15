@@ -4,7 +4,7 @@ public partial class SnakeSegment : RigidBody3D
 {
 	
 	[Export]
-	public MeshInstance3D meshInstance3D;
+	public Node3D visualRoot;
 
 	public Player player;
 

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b7p8hqyajxwa4"]
+
+[ext_resource type="Script" uid="uid://bl4p055812bvm" path="res://Scripts/Player.cs" id="1_ndg1p"]
+[ext_resource type="PackedScene" uid="uid://f28ruqj3oe45" path="res://Prefabs/SnakeSegment.tscn" id="2_6qxdm"]
+[ext_resource type="Script" uid="uid://c7twy4cli1v5u" path="res://Scripts/SnakeSegment.cs" id="3_o48gj"]
+[ext_resource type="PackedScene" uid="uid://cffvnubk16u5q" path="res://Models/WormHead.blend" id="4_6qxdm"]
+[ext_resource type="PackedScene" uid="uid://blju1pelocvn6" path="res://Models/WormPartTail.blend" id="6_o48gj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rhmiw"]
+size = Vector3(0.75, 0.75, 0.75)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rhmiw"]
+radius = 0.4
+
+[node name="ShenakyShnake" type="Node3D" unique_id=85044082]
+script = ExtResource("1_ndg1p")
+segmentTemplate = ExtResource("2_6qxdm")
+
+[node name="HeadSegment" type="RigidBody3D" parent="." unique_id=725186176 node_paths=PackedStringArray("visualRoot")]
+freeze = true
+freeze_mode = 1
+script = ExtResource("3_o48gj")
+visualRoot = NodePath("VisualHolder")
+
+[node name="Camera3D" type="Camera3D" parent="HeadSegment" unique_id=269676041]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 9, 0)
+visible = false
+projection = 1
+size = 20.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadSegment" unique_id=880463841]
+shape = SubResource("BoxShape3D_rhmiw")
+
+[node name="VisualHolder" type="Node3D" parent="HeadSegment" unique_id=1085950436]
+
+[node name="WormHead" parent="HeadSegment/VisualHolder" unique_id=1441472933 instance=ExtResource("4_6qxdm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="TailSegment" type="RigidBody3D" parent="." unique_id=1156997041 node_paths=PackedStringArray("visualRoot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+freeze = true
+freeze_mode = 1
+script = ExtResource("3_o48gj")
+visualRoot = NodePath("VisualHolder")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TailSegment" unique_id=915529432]
+shape = SubResource("SphereShape3D_rhmiw")
+
+[node name="VisualHolder" type="Node3D" parent="TailSegment" unique_id=509755110]
+
+[node name="WormPartTail" parent="TailSegment/VisualHolder" unique_id=31358706 instance=ExtResource("6_o48gj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
